@@ -1,0 +1,5 @@
+*.o
+*.obj
+*.lst
+grayscale
+grayscale.exe

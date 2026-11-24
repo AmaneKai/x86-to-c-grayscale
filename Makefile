@@ -1,6 +1,6 @@
 CC = gcc
 ASM = nasm
-CFLAGS = -Wall -Wextra -O2 -Isrc
+CFLAGS = -Wall -Wextra -O0 -Isrc
 ASMFLAGS = -f elf64
 LDFLAGS = -no-pie -lm
 TARGET = grayscale
