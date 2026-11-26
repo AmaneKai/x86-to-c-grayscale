@@ -28,7 +28,7 @@ An x86-64 assembly function (`imgCvtGrayDoubleToInt()`) converts each pixel usin
 
 The screenshot below shows the program output and correctness check.
 
-![Program output and correctness check](docs/output-check.png)
+![Program output and correctness check](output-check.png)
 
 ## Execution Time and Performance Analysis
 
