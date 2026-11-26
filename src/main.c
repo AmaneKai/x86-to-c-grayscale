@@ -5,6 +5,11 @@
 #include <stdlib.h>
 #include <time.h>
 
+#ifdef _WIN32
+    #define WIN32_LEAN_AND_MEAN
+    #include <windows.h>
+#endif
+
 #include "imgCvtGrayDoubleToInt.h"
 
 struct Image_Buffers {
@@ -104,10 +109,21 @@ size_t report_check(size_t total, const uint8_t *asm_out, const uint8_t *c_out)
 
 double now_ms(void)
 {
+#ifdef _WIN32
+    static LARGE_INTEGER freq;
+    LARGE_INTEGER count;
+
+    if (freq.QuadPart == 0)
+        QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&count);
+
+    return (double)count.QuadPart / (double)freq.QuadPart * 1e3;
+#else
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
 
     return ts.tv_sec * 1e3 + ts.tv_nsec / 1e6;
+#endif
 }
 
 double time_ms(MS_ABI void (*fn)(int, int, const double *, uint8_t *),

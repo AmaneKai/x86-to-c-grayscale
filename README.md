@@ -7,8 +7,8 @@ An x86-64 assembly function (`imgCvtGrayDoubleToInt()`) converts each pixel usin
 
 ## Group Members
 
-- [Member 1 Full Name]
-- [Member 2 Full Name]
+- Ramil Carlos Ranara
+- Nash Radley
 
 ## Requirements
 
@@ -36,13 +36,13 @@ Each test runs 30 times to compute the average execution time.
 
 | Image Size (`width x height`) | Runs | Assembly Average Time (ms) | C Reference Average Time (ms) |
 | --- | --- | --- | --- |
-| `10 x 10` | 30 | [Value] | [Value] |
-| `100 x 100` | 30 | [Value] | [Value] |
-| `1000 x 1000` | 30 | [Value] | [Value] |
+| `10 x 10` | 30 | 0.000137 | 0.000593 |
+| `100 x 100` | 30 | 0.007667 | 0.034460 |
+| `1000 x 1000` | 30 | 0.491527 | 2.036187 |
 
 ### Performance Analysis
 
-[Write 3 to 5 short sentences explaining how execution time scales as image size grows and how assembly compares to C.]
+As the image gets bigger, the execution time grows for both versions because there are more pixels to convert. Each size has 100 times more pixels than the one before, and the time grows by about 55 to 65 times. The assembly version is about 4 times faster than the C version at every size, because its loop is short and uses scalar SIMD instructions directly, while the C version does extra work for each pixel, such as calling rint() to round.
 
 ## Video Walkthrough
 
