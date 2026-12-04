@@ -1,5 +1,4 @@
 # x86-to-C Grayscale Image Converter
-
 This project converts grayscale `double` pixels (`0` to `1`) into 8-bit unsigned integer pixels (`0` to `255`).
 A C program handles inputs, memory, timing, and output display.
 An x86-64 assembly function (`imgCvtGrayDoubleToInt()`) converts each pixel using scalar SIMD instructions.
@@ -42,12 +41,10 @@ Each test runs 30 times to compute the average execution time.
 
 ### Performance Analysis
 
-As the image gets bigger, the execution time grows for both versions because there are more pixels to convert. Each size has 100 times more pixels than the one before, and the time grows by about 55 to 65 times. The assembly version is about 4 times faster than the C version at every size, because its loop is short and uses scalar SIMD instructions directly, while the C version does extra work for each pixel, such as calling rint() to round.
+As the image gets bigger, the execution time grows for both versions because there are more pixels to convert. Each size has 100 times more pixels than the one before, and the time grows by about 55 to 65 times. The assembly version is about 4 times faster than the C version at every size, because its loop is short and uses scalar SIMD instructions directly, while the C version does extra work for each pixel, such as calling `rint()` to round.
 
 ## Video Walkthrough
 
-**Warning:** Your instructor must have access to the video link.
-
 Watch the video showing the source code, compilation, and execution of the C and x86-64 program:
 
-- [\[YouTube Demo\]](https://youtu.be/3RjFZlAeGtM)
+- [YouTube Demo](https://youtu.be/3RjFZlAeGtM)
