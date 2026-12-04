@@ -8,7 +8,7 @@ An x86-64 assembly function (`imgCvtGrayDoubleToInt()`) converts each pixel usin
 ## Group Members
 
 - Ramil Carlos Ranara
-- Nash Radley
+- Nash Radley Agraviador
 
 ## Requirements
 
@@ -48,6 +48,6 @@ As the image gets bigger, the execution time grows for both versions because the
 
 **Warning:** Your instructor must have access to the video link.
 
-Watch the 5-to-10-minute video showing the source code, compilation, and execution of the C and x86-64 program:
+Watch the video showing the source code, compilation, and execution of the C and x86-64 program:
 
-- [Paste your video link here]
+- [\[YouTube Demo\]](https://youtu.be/3RjFZlAeGtM)
